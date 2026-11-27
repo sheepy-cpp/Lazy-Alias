@@ -1,0 +1,12 @@
+[package]
+name = "lazyalias"
+version = "1.0.0"
+edition = "2024"
+license = "BSD-2-Clause"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
