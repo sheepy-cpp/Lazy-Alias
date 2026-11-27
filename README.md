@@ -8,6 +8,8 @@ LazyAlias is a small and fast CLI tool to create and manage shell aliases withou
 
 ## Installation
 
+### ONLY WORKS FOR BASH AT THE MOMENT
+
 There are currently two ways to install LazyAlias
 
 ### Cargo
