@@ -7,6 +7,7 @@ use std::io::{self, ErrorKind, Write};
 use std::path::Path;
 
 use crate::alias::Alias;
+use std::collections::HashSet;
 
 pub fn load_aliases(path: &Path) -> io::Result<Vec<Alias>> {
     match fs::read_to_string(path) {
@@ -56,12 +57,13 @@ pub fn save_alias(path: &Path, new_alias: &Alias) -> io::Result<bool> {
 }
 
 pub fn remove_aliases(path: &Path, numbers: &[usize]) -> io::Result<Vec<Alias>> {
+    let to_remove: HashSet<usize> = numbers.iter().copied().collect();
     let aliases = load_aliases(path)?;
     let mut kept = Vec::new();
     let mut removed = Vec::new();
 
     for (index, alias) in aliases.into_iter().enumerate() {
-        if numbers.contains(&(index + 1)) {
+        if to_remove.contains(&(index + 1)) {
             removed.push(alias);
         } else {
             kept.push(alias);
@@ -71,6 +73,7 @@ pub fn remove_aliases(path: &Path, numbers: &[usize]) -> io::Result<Vec<Alias>> 
     if !removed.is_empty() {
         write_aliases(path, &kept)?;
     }
+    
     Ok(removed)
 }
 

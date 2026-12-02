@@ -26,12 +26,13 @@ const HELP: &str = concat!(
     "   -h, --help                      Prints this help text.\n",
     "   --version                       Prints version number.\n",
     "   --debug                         Prints debug information.\n",
-    "   --remove <number>...            Removes aliases by their list number.\n\n",
+    "   -r, --remove <number>...        Removes aliases by their list number.\n\n",
     "Examples:\n",
     "   lazyalias -l                    Lists all aliases.\n",
     "   lazyalias -ln                   Lists all aliases with numbers.\n",
     "   lazyalias docs 'cd ~/Documents' Creates an alias.\n",
-    "   lazyalias --remove 1 3          Removes aliases number 1 and 3.\n"
+    "   lazyalias --remove 1 3          Removes aliases number 1 and 3.\n",
+    "   lazyalias --remove 1-3 5        Removes aliases number 1 to 3 and 5.\n"
 );
 
 fn main() -> ExitCode {
@@ -93,14 +94,7 @@ fn remove(flags: &Flags, path: &Path) -> Result<(), String> {
         return Err("usage: lazyalias --remove <number>...".to_string());
     }
 
-    let numbers = flags
-        .args
-        .iter()
-        .map(|arg| {
-            arg.parse::<usize>()
-                .map_err(|_| format!("'{}' is not a valid alias number", arg))
-        })
-        .collect::<Result<Vec<_>, _>>()?;
+    let numbers = flags.indices()?;
 
     if numbers.contains(&0) {
         return Err("alias numbers start at 1".to_string());
